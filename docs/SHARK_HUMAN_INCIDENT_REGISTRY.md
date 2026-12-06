@@ -1,6 +1,12 @@
 # Shark-Human Incident Registry
 
-Phase 26B adds the AI1SAD Shark-Human Incident Registry schema. Follow-up registry-data passes add the source-linked September 14, 2026 Glenfield Beach incident and the public-safe October 20, 2026 Orient Beach, South Africa fatality.
+Phase 26B adds the AI1SAD Shark-Human Incident Registry schema. Follow-up passes add the restricted Glenfield Beach record and the public-safe Orient Beach and Handkerchief Beach fatalities.
+
+## Handkerchief Beach, New South Wales Case
+
+`AI1SAD-AU-HANDKERCHIEF-BEACH-2026-12-06` records a fatal surfing incident near Narooma on December 6, 2026. [NSW Police](https://ebizprd.police.nsw.gov.au/media/130092.html) reported the emergency call at approximately 07:40 local time and the recovery of human remains and part of a surfboard. The call time is not the incident time. The case is classified as Fatal; it does not establish full recovery or consumption.
+
+[ABC News](https://www.abc.net.au/news/2026-12-06/surfer-missing-after-shark-sighting/107466990) attributed the identification of a white shark and estimated length of 2.8 to 3.2 m to NSW fisheries scientists who examined the surfboard. The registry retains the agency attribution through ABC, not as a finding in the police release. Provocation and behavior remain unknown. The public globe omits the surfer's name and photos, and uses an approximate [named-beach map point](https://www.inthebeach.com.au/beach/handkerchief-beach-nsw.html), not an incident coordinate. No warnings, alerts, scoring, replays, or observation feeds change.
 
 ## Local Registry Viewer
 

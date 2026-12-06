@@ -11,6 +11,7 @@ from app.services.incident_registry import IncidentRegistryRecord, create_regist
 
 GLENFIELD_BEACH_MEL_ISMAIL_2026_CASE_ID = "AI1SAD-WA-GLENFIELD-BEACH-2026-09-14"
 ORIENT_BEACH_SOUTH_AFRICA_2026_CASE_ID = "AI1SAD-ZA-ORIENT-BEACH-2026-10-20"
+HANDKERCHIEF_BEACH_2026_CASE_ID = "AI1SAD-AU-HANDKERCHIEF-BEACH-2026-12-06"
 
 
 GLENFIELD_BEACH_MEL_ISMAIL_2026: dict[str, Any] = {
@@ -468,9 +469,117 @@ ORIENT_BEACH_SOUTH_AFRICA_2026: dict[str, Any] = {
 }
 
 
+_HANDKERCHIEF_POLICE = "nsw_police:130092"
+_HANDKERCHIEF_ABC = "abc:107466990"
+_HANDKERCHIEF_MAP = "inthebeach:handkerchief-beach-nsw"
+
+HANDKERCHIEF_BEACH_2026: dict[str, Any] = {
+    "ai1sad_case_id": HANDKERCHIEF_BEACH_2026_CASE_ID,
+    "source_case_ids": [_HANDKERCHIEF_POLICE, _HANDKERCHIEF_ABC, _HANDKERCHIEF_MAP],
+    "registry_version": "AI1SAD-incident-registry-v1",
+    "review_status": "source_review",
+    "public_visibility": "public",
+    "incident_date_raw": "Sunday 6 December 2026",
+    "incident_date_normalized": "2026-12-06",
+    "incident_time_raw": "Emergency call at about 07:40 local time (NSW Police); incident time unknown",
+    "timezone": "Australia/Sydney",
+    "country": "Australia",
+    "region": "New South Wales",
+    "area": "Narooma / Eurobodalla",
+    "location": "Handkerchief Beach, Narooma",
+    "latitude": -36.2493,
+    "longitude": 150.1432,
+    "coordinate_confidence": "approximate",
+    "activity": "surfing",
+    "victim_context": "22-year-old surfer, as reported by ABC News",
+    "injury_summary": "Fatal incident while surfing. Search crews found human remains and part of a surfboard.",
+    "injury_severity": "fatal",
+    "fatality": True,
+    "body_recovered": True,
+    "consumption_evidence": "none_reported",
+    "official_species_status": "confirmed_public",
+    "official_species_name": "White shark",
+    "official_species_source_id": _HANDKERCHIEF_ABC,
+    "official_species_public_note": (
+        "ABC News reported that NSW Department of Primary Industries and Regional Development "
+        "scientists identified a white shark after examining the surfboard. The police release "
+        "did not identify a species."
+    ),
+    "species_disclosure_risk": "moderate",
+    "shark_size_claims": [
+        {
+            "size_raw": "Estimated 2.8 to 3.2 m, attributed to NSW fisheries scientists by ABC News",
+            "source_ids": [_HANDKERCHIEF_ABC],
+            "confidence": "plausible",
+        },
+    ],
+    "behavioral_hypotheses": [
+        {
+            "hypothesis": "unknown_insufficient_evidence",
+            "source_ids": [_HANDKERCHIEF_POLICE, _HANDKERCHIEF_ABC],
+            "rationale": "The sources do not establish provocation or explain the shark's behavior.",
+        },
+    ],
+    "primary_behavioral_hypothesis": "unknown_insufficient_evidence",
+    "source_links": [
+        {
+            "source_id": _HANDKERCHIEF_POLICE,
+            "source_type": "government_report",
+            "source_name": "NSW Police",
+            "source_url": "https://ebizprd.police.nsw.gov.au/media/130092.html",
+            "source_date": "2026-12-06",
+            "source_title": "NSW Police incident and search update",
+            "source_confidence": "corroborated",
+            "linked_claims": ["date", "emergency_call_time", "location", "activity", "remains_recovered", "surfboard_recovery"],
+            "public_citation_allowed": True,
+        },
+        {
+            "source_id": _HANDKERCHIEF_ABC,
+            "source_type": "media_report",
+            "source_name": "ABC News",
+            "source_url": "https://www.abc.net.au/news/2026-12-06/surfer-missing-after-shark-sighting/107466990",
+            "source_date": "2026-12-06",
+            "source_title": "Narooma incident and NSW fisheries surfboard assessment",
+            "source_rights_note": "Citation and paraphrase only; no article text or family photos are reproduced.",
+            "source_confidence": "plausible",
+            "linked_claims": ["age", "fatality", "agency_species_identification", "estimated_shark_size"],
+            "public_citation_allowed": True,
+        },
+        {
+            "source_id": _HANDKERCHIEF_MAP,
+            "source_type": "unknown",
+            "source_name": "InTheBeach",
+            "source_url": "https://www.inthebeach.com.au/beach/handkerchief-beach-nsw.html#map",
+            "source_title": "Handkerchief Beach location map",
+            "source_confidence": "plausible",
+            "linked_claims": ["approximate_named_beach_coordinates"],
+            "public_citation_allowed": True,
+        },
+    ],
+    "public_summary": (
+        "A surfer died at Handkerchief Beach near Narooma, New South Wales, on December 6, 2026. "
+        "NSW Police reported recovering human remains and part of a surfboard. ABC News reported "
+        "that NSW fisheries scientists identified a white shark, estimated at 2.8 to 3.2 m, "
+        "after examining the surfboard. The map point represents the beach, not the incident site."
+    ),
+    "provenance_notes": [
+        "Police reported the emergency call time, not an exact incident time.",
+        "The public species determination is attributed to NSW fisheries scientists through ABC News.",
+        "The beach guide's map marker is a place reference only, not an offshore incident coordinate.",
+        "Human remains were recovered; full recovery and consumption are not established.",
+    ],
+    "normalization_warnings": [
+        "coordinates_are_approximate_named_beach_not_incident_point",
+        "provocation_unclassified",
+        "behavior_unknown_insufficient_evidence",
+    ],
+}
+
+
 REAL_WORLD_REGISTRY_CASE_PAYLOADS: tuple[dict[str, Any], ...] = (
     GLENFIELD_BEACH_MEL_ISMAIL_2026,
     ORIENT_BEACH_SOUTH_AFRICA_2026,
+    HANDKERCHIEF_BEACH_2026,
 )
 
 

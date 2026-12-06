@@ -8,6 +8,8 @@ Future globe work is limited to source-data enrichment for the remaining blank o
 
 The next planned numbered phase remains Phase 26D. Target full working-version launch remains September 7, 2026.
 
+For the Handkerchief Beach case, verify the fatal marker after an authorized backend deployment and review any later coronial findings against the [registry record](SHARK_HUMAN_INCIDENT_REGISTRY.md#handkerchief-beach-new-south-wales-case). No phase starts automatically.
+
 ## Deployment Handoff
 
 The frontend, Incident Globe, and email routing are live at `ai1sad.org`. The free Render Docker API, MongoDB Atlas connection, DNS-only `api.ai1sad.org` CNAME, managed TLS, CORS, production API smoke checks, frontend production routing, and live Incident Globe verification are complete. Remaining operational work is to create the Cloudflare Pages documentation project. Target full working-version launch remains September 7, 2026.

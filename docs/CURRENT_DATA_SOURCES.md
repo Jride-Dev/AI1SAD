@@ -1,5 +1,7 @@
 # Current Condition Data Sources
 
+The [Handkerchief Beach registry case](SHARK_HUMAN_INCIDENT_REGISTRY.md#handkerchief-beach-new-south-wales-case) uses NSW Police for the incident response, ABC News for the NSW fisheries surfboard assessment, and a separate named-beach map reference for approximate globe placement.
+
 ## Incident Globe Projection
 
 The 1990-2026 Incident Globe is a derived, scrubbed presentation projection rather than a new upstream authority. It combines canonical records and their duplicate source attribution from `complete_incidents_scrubbed.sqlite`, validated contextual geocode-cache matches, reviewed exact matches from the private Sharks Happen lane, and reviewed registry cases explicitly approved for public visibility. Likely Sharks Happen matches remain separate, and restricted registry cases remain excluded.

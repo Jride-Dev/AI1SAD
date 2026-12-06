@@ -133,24 +133,36 @@ def test_public_registry_case_is_added_without_restricted_cases(tmp_path: Path):
         for record in payload["records"]
         if record["visibility"] == "public_reviewed_registry"
     ]
-    assert len(registry_records) == 1
-    [record] = registry_records
-    assert record["canonical_record_id"] == "AI1SAD-ZA-ORIENT-BEACH-2026-10-20"
+    by_id = {item["canonical_record_id"]: item for item in registry_records}
+    assert len(registry_records) == 2
+    record = by_id["AI1SAD-ZA-ORIENT-BEACH-2026-10-20"]
     assert record["coordinates"]["coordinates"] == [27.91513, -33.02495]
     assert record["outcome_category"] == "fatal"
     assert record["provocation"] == "unknown"
     assert record["species_common"] is None
     assert record["source_count"] == 4
-    assert payload["summary"]["public_registry_records_added"] == 1
+    narooma = by_id["AI1SAD-AU-HANDKERCHIEF-BEACH-2026-12-06"]
+    assert narooma["mapped"] is True
+    assert narooma["coordinates"]["coordinates"] == [150.1432, -36.2493]
+    assert narooma["coordinate_confidence"] == "approximate"
+    assert narooma["outcome_category"] == "fatal"
+    assert narooma["provocation"] == "unknown"
+    assert narooma["species_common"] == "White shark"
+    assert {source["source_name"] for source in narooma["sources"]} == {
+        "NSW Police", "ABC News", "InTheBeach",
+    }
+    assert "Davies" not in str(narooma)
+    assert narooma["media"] == []
+    assert payload["summary"]["public_registry_records_added"] == 2
     assert payload["data_boundaries"]["restricted_registry_cases_included"] is False
 
 
 def test_public_registry_merge_does_not_duplicate_exact_existing_case():
     records: list[dict] = []
 
-    assert merge_public_registry_globe_records(records, 1990, 2026) == 1
+    assert merge_public_registry_globe_records(records, 1990, 2026) == 2
     assert merge_public_registry_globe_records(records, 1990, 2026) == 0
-    assert len(records) == 1
+    assert len(records) == 2
 
 
 def test_outcome_and_provocation_are_conservative():

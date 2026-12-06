@@ -62,6 +62,8 @@ Reviewed registry records enter the globe only when `public_visibility` is `publ
 
 The API overlays these reviewed public registry records onto the stored MongoDB projection with an exact date/country/location duplicate guard. A later MongoDB rebuild containing the same case therefore does not produce a second marker. This keeps current reviewed cases available even when a local Atlas maintenance connection is unavailable; MongoDB remains the bulk historical projection.
 
+The December 6, 2026 Handkerchief Beach record uses this overlay. Its approximate point represents the named beach near Narooma, not the exact offshore location. The record appears under Fatal and unknown provocation, with the agency species identification cited via ABC News and no victim name or photos. See [registry case notes](SHARK_HUMAN_INCIDENT_REGISTRY.md#handkerchief-beach-new-south-wales-case).
+
 The local projection is generated with:
 
 ```powershell

@@ -7,7 +7,8 @@ def test_local_registry_view_renders_real_case_without_side_effects() -> None:
     view_model = build_registry_view_model(include_mongo=False)
     rendered = render_registry_html(view_model)
 
-    assert view_model["record_count"] == 2
+    assert view_model["record_count"] == 3
+    assert "AI1SAD-AU-HANDKERCHIEF-BEACH-2026-12-06" in rendered
     assert "AI1SAD-WA-GLENFIELD-BEACH-2026-09-14" in rendered
     assert "AI1SAD-ZA-ORIENT-BEACH-2026-10-20" in rendered
     assert "Mel Ismail" in rendered

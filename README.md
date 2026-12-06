@@ -176,7 +176,7 @@ F:\Python310\python.exe -m app.services.gsaf_importer --input data/imports/gsaf/
 
 Raw GSAF spreadsheets and generated staging/report artifacts stay local under `data/imports/gsaf/` and must not be committed unless rights are explicitly approved.
 
-The Phase 26B incident registry is a reviewed service/schema foundation, not a public ingestion route. The Glenfield Beach case remains internal/restricted. The Orient Beach case exposes only its public-safe projection and reviewed citations through the existing Incident Globe; neither case creates an alert, warning, public-feed observation, replay artifact, scoring change, or registry ingestion endpoint.
+The Phase 26B incident registry is a reviewed service/schema foundation, not a public ingestion route. Glenfield Beach remains restricted. The Orient Beach and Handkerchief Beach records expose only public-safe projections and reviewed citations through the existing Incident Globe. These records do not create alerts, warnings, public-feed observations, replay artifacts, scoring changes, or registry ingestion endpoints. See the [registry case notes](docs/SHARK_HUMAN_INCIDENT_REGISTRY.md).
 
 Open the local internal registry viewer by double-clicking `AI1SAD_Registry.exe` or running:
 
